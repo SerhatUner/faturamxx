@@ -1,0 +1,10 @@
+# Local credentials and OAuth tokens
+/config.php
+/authorization.php
+/coremio/modules/Addons/Faturamax/config.php
+/coremio/modules/Addons/Faturamax/authorization.php
+
+# Runtime state and local backups
+/coremio/modules/Addons/Faturamax/cronjobs.json
+*.local.php
+*.bak
