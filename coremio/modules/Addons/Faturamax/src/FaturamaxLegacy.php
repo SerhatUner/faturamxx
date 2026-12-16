@@ -769,22 +769,25 @@ class FaturamaxLegacy
     // FMAX Notes: Faturayı "Resmileştirildi" seçip kaydedince buraya gelir
     if (!$this->authorization) return ['error' => $this->error];
     if ($invoice && !is_array($invoice)) $invoice = Invoices::get($invoice);
+    if (!is_array($invoice) || empty($invoice["id"])) return ['error' => 'Invoice not found.'];
 
-    if ($invoice["taxed_file"]) return "successful";
+    if (!empty($invoice["taxed_file"])) return "successful";
 
     $items      = Invoices::get_items($invoice["id"]);
 
     $fmax_id      = $invoice["data"]["faturamax_id"] ?? 0;
-
+    $already      = !empty($fmax_id);
 
     if ($this->search_critical_log("fatura faturamax'a eklenemedi", $invoice["id"])) {
       $this->error = "fatura faturamax'a eklenemedi";
       return ['error' => $this->error];
     } else {
-      if ($fmax_id) $create = true;
-      else {
-        $create     = $this->create_sales_invoice($invoice, $items);
-        if (!$create) {
+      if ($already) {
+        $create = ['id' => (int) $fmax_id];
+      } else {
+        $create = $this->create_sales_invoice($invoice, $items);
+        if (!$create || !is_array($create) || empty($create["id"])) {
+          if (is_array($create) && !empty($create["error"])) $this->error = (string) $create["error"];
           $trying_count = $this->create_invoice_err_count[$invoice["id"]] ?? 0;
 
           if ((stristr($this->error, 'Too many requests') || stristr($this->error, 'authorize'))  && !($trying_count >= 3)) {
@@ -800,7 +803,7 @@ class FaturamaxLegacy
       }
     }
 
-    if ($invoice["status"] == "paid") if ($res = $this->formalize_trying($create, $invoice, $already ? 'formalize' : 'pay')) return $res;
+    if (($invoice["status"] ?? '') == "paid") if ($res = $this->formalize_trying($create, $invoice, $already ? 'formalize' : 'pay')) return $res;
 
     return "successful";
   }
@@ -1090,7 +1093,10 @@ class FaturamaxLegacy
         $random_name = md5(time()) . ".pdf";
         $file        = ROOT_DIR . RESOURCE_DIR . "uploads" . DS . "invoices" . DS . $random_name;
 
-        $this->download_remote_file($pdf_link, $file);
+        if (!$this->download_remote_file($pdf_link, $file) || !is_file($file) || filesize($file) <= 0) {
+          if (is_file($file)) @unlink($file);
+          break;
+        }
 
         Invoices::set($row["id"], [
           'taxed'         => 1,
