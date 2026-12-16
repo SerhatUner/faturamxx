@@ -1,4 +1,4 @@
 <?php
 return [
-    'meta' => ['name' => 'Faturamax E-Fatura'],
+    'meta' => ['name' => 'Faturamax'],
 ];
