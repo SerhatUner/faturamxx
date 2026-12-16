@@ -1,4 +1,4 @@
-Faturamax E-Fatura - WiseCP v5 port
+Faturamax - WiseCP v5 port
 
 KURULUM
 -------
@@ -30,4 +30,7 @@ WISECP 5 UYARLAMASI
 - Client Secret ve parola maskeli gösterilir; boş/maskeli gönderimde şifreli mevcut
   değer korunur. Şifreleme anahtarı crypt/system olarak kalır.
 
-Sürüm: WiseCP 5 uyumluluk yaması 2.0.1
+Modül kimliği: Faturamax
+Dosya: Faturamax.php
+Klasör: coremio/modules/Addons/Faturamax/
+Sürüm: WiseCP 5 uyumluluk yaması 2.0.2
