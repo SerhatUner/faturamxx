@@ -1,5 +1,5 @@
 <?php
-namespace WISECP\\Modules\\Addons;
+namespace WISECP\Modules\Addons;
 
 use AddonModule;
 use Exception;
@@ -76,7 +76,7 @@ class Faturamax extends AddonModule
     public function handle_formalized_invoice($invoice): array|string
     {
         if (!$this->isEnabled()) return ['status' => 'skipped'];
-        $legacy = new \\FaturamaxLegacy();
+        $legacy = new \FaturamaxLegacy();
         $result = $legacy->formalizeInvoice($invoice);
         if (is_array($result) && isset($result['error'])) throw new Exception((string)$result['error']);
         return is_string($result) && $result !== '' ? $result : 'successful';
