@@ -1,18 +1,33 @@
 Faturamax E-Fatura - WiseCP v5 port
 
-Kurulum yolu:
+KURULUM
+-------
+Modül dizini:
 coremio/modules/Addons/Faturamax/
 
-ÖNEMLİ:
-- Bu paket temiz kimlik bilgileriyle gelir. Eski depodaki API anahtarları ve OAuth tokenları taşınmamıştır.
-- Yönetim panelinden Client ID, Client Secret, Firma ID, e-posta ve parolayı yeniden girin.
-- Faturamax API anahtarları daha önce herkese açık GitHub deposunda bulunduğu için eski anahtarları iptal edip yenileyin.
-- Vergilendirme özelliği WISECP'de açık olmalıdır.
+İlk kurulumda:
+- config.example.php dosyasını config.php adıyla kopyalayın.
+- authorization.example.php dosyasını authorization.php adıyla kopyalayın.
+- Ardından WISECP modül ayarlarından Faturamax bilgilerini kaydedin.
 
-Uyarlama:
-- Eski API/fatura işleme motoru src/FaturamaxLegacy.php içinde korunmuştur.
-- Eski Hook::add('formalizeInvoice') ve CronTasks kayıtları kaldırılmıştır.
-- Fatura resmileştirme olayı WISECP v5 action:invoice.formalized kancasına bağlanmıştır.
-- Eski özel CronTasks akışının WISECP v5 kuyruk/cronjob sistemine taşınması ve gerçek WISECP v5 kurulumunda entegrasyon testi gereklidir.
+Mevcut kurulumda config.php, authorization.php ve cronjobs.php dosyalarını
+örnek dosyalarla ASLA ezmeyin. Canlı OAuth tokenı ve mevcut ayarlar korunmalıdır.
 
-Bu ilk port denemesidir; canlıya almadan önce test ortamında denemeden kullanmayın.
+GÜVENLİK
+--------
+Gerçek config.php ve authorization.php dosyaları Git deposunda tutulmaz.
+Daha önce herkese açık Git geçmişine gönderilmiş Client Secret, hesap parolası veya
+OAuth tokenları silme commitinden sonra da eski commitlerde kalabilir. Bunları yenileyin.
+Gerekirse Git geçmişini hassas verilerden arındırın.
+
+WISECP 5 UYARLAMASI
+-------------------
+- Eski Faturamax API/fatura motoru src/FaturamaxLegacy.php içinde korunur.
+- action:invoice.formalized olayı V5 CronJobQueue üzerinden işlenir.
+- Eski periyodik CronTasks işleri register:cronjobs üzerinden dakikalık kuyruk
+  tetiklemesiyle çalıştırılır; görev zamanlarını cronjobs.php yönetir.
+- Resmileştirme günü ayarı kaydedildiğinde cronjobs.php ile senkronize edilir.
+- Client Secret ve parola maskeli gösterilir; boş/maskeli gönderimde şifreli mevcut
+  değer korunur. Şifreleme anahtarı crypt/system olarak kalır.
+
+Sürüm: WiseCP 5 uyumluluk yaması 2.0.1
