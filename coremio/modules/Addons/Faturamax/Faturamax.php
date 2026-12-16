@@ -8,7 +8,9 @@ require_once __DIR__ . DS . 'src' . DS . 'FaturamaxLegacy.php';
 
 class Faturamax extends AddonModule
 {
-    public string $version = '2.0.1';
+    // Pin the WiseCP module identity and filesystem directory to this exact name.
+    public string $_name = 'Faturamax';
+    public string $version = '2.0.2';
 
     private function getFormalizeDay(): int
     {
