@@ -1,0 +1,30 @@
+<?php
+return [
+    'created_at' => 1797379200,
+    'meta' => [
+        'name' => 'Faturamax E-Fatura',
+        'version' => '2.0.0',
+        'author' => 'SunucumWEB',
+        'logo' => 'logo.png',
+        'opening-type' => 'normal',
+        'icon_type' => 'font',
+        'icon' => 'bi bi-receipt',
+    ],
+    'show_on_adminArea' => true,
+    'show_on_clientArea' => false,
+    'status' => false,
+    'access_ps' => [],
+    'settings' => [
+        'company_id' => '',
+        'client_id' => '',
+        'client_secret' => '',
+        'callback_urls' => 'urn:ietf:wg:oauth:2.0:oob',
+        'username' => '',
+        'password' => '',
+        'formalize_day' => 7,
+        'vat_exemption_reason_code' => '302',
+        'vat_exemption_reason' => '11/1-a Hizmet İhracatı',
+        'valid_currencies' => [147, 4, 5, 27],
+        'first-active-date' => '',
+    ],
+];
