@@ -2,8 +2,8 @@
 return [
     'created_at' => 0,
     'meta' => [
-        'name' => 'Faturamax E-Fatura',
-        'version' => '2.0.1',
+        'name' => 'Faturamax',
+        'version' => '2.0.2',
         'author' => 'SunucumWEB',
         'logo' => 'logo.png',
         'opening-type' => 'normal',
