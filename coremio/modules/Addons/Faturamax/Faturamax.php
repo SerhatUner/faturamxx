@@ -56,7 +56,7 @@ class Faturamax extends AddonModule
 
     public function enable(): bool
     {
-        if (!\\Config::get('options/taxation')) throw new Exception('Önce WISECP fatura vergilendirme özelliğini etkinleştirin.');
+        if (!\Config::get('options/taxation')) throw new Exception('Önce WISECP fatura vergilendirme özelliğini etkinleştirin.');
         return true;
     }
 
