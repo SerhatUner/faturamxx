@@ -1,36 +1,37 @@
-Faturamax - WiseCP v5 port
+Faturamax - WiseCP v5
+
+KANONİK MODÜL KİMLİĞİ
+---------------------
+Dizin: coremio/modules/Addons/Faturamax/
+Ana dosya: Faturamax.php
+PHP sınıfı: WISECP\Modules\Addons\Faturamax
+WiseCP $_name: Faturamax
+Yapılandırma meta.name: Faturamax
 
 KURULUM
 -------
-Modül dizini:
-coremio/modules/Addons/Faturamax/
+WiseCP ana dizininde coremio/modules/Addons/Faturamax/ dizini olarak konumlandırın.
 
 İlk kurulumda:
-- config.example.php dosyasını config.php adıyla kopyalayın.
-- authorization.example.php dosyasını authorization.php adıyla kopyalayın.
-- Ardından WISECP modül ayarlarından Faturamax bilgilerini kaydedin.
+- config.example.php dosyasını config.php olarak kopyalayın.
+- authorization.example.php dosyasını authorization.php olarak kopyalayın.
+- cronjobs.example.php dosyasını cronjobs.php olarak kopyalayın.
 
-Mevcut kurulumda config.php, authorization.php ve cronjobs.php dosyalarını
+Mevcut kurulumda canlı config.php, authorization.php ve cronjobs.php dosyalarını
 örnek dosyalarla ASLA ezmeyin. Canlı OAuth tokenı ve mevcut ayarlar korunmalıdır.
 
 GÜVENLİK
 --------
 Gerçek config.php ve authorization.php dosyaları Git deposunda tutulmaz.
 Daha önce herkese açık Git geçmişine gönderilmiş Client Secret, hesap parolası veya
-OAuth tokenları silme commitinden sonra da eski commitlerde kalabilir. Bunları yenileyin.
-Gerekirse Git geçmişini hassas verilerden arındırın.
+OAuth tokenları eski commitlerde kalabilir. Bunları yenileyin.
 
-WISECP 5 UYARLAMASI
--------------------
+WISECP 5
+--------
 - Eski Faturamax API/fatura motoru src/FaturamaxLegacy.php içinde korunur.
 - action:invoice.formalized olayı V5 CronJobQueue üzerinden işlenir.
-- Eski periyodik CronTasks işleri register:cronjobs üzerinden dakikalık kuyruk
-  tetiklemesiyle çalıştırılır; görev zamanlarını cronjobs.php yönetir.
-- Resmileştirme günü ayarı kaydedildiğinde cronjobs.php ile senkronize edilir.
-- Client Secret ve parola maskeli gösterilir; boş/maskeli gönderimde şifreli mevcut
-  değer korunur. Şifreleme anahtarı crypt/system olarak kalır.
+- Eski periyodik görevler V5 kuyruğundan tetiklenir; cronjobs.php zamanlamayı yönetir.
+- Resmileştirme günü kaydedildiğinde cronjobs.php ile senkronize edilir.
+- Modül kimliği, sınıf adı, dosya adı ve klasör adı Faturamax olarak sabitlenmiştir.
 
-Modül kimliği: Faturamax
-Dosya: Faturamax.php
-Klasör: coremio/modules/Addons/Faturamax/
-Sürüm: WiseCP 5 uyumluluk yaması 2.0.2
+Sürüm: 2.0.2
