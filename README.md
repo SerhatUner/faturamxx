@@ -2,8 +2,11 @@
 
 WiseCP 5 için Faturamax e-fatura modülü uyarlaması.
 
+Modül kimliği, PHP sınıfı, dosya adı ve klasör adı Faturamax olarak sabitlenmiştir.
+
 Modül kaynak dizini:
 coremio/modules/Addons/Faturamax/
+Ana sınıf dosyası: Faturamax.php
 
 ## Güvenlik
 
